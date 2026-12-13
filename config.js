@@ -7,6 +7,6 @@
  */
 window.APP_CONFIG = {
   GOOGLE_CLIENT_ID: "1084891395290-19ifbai3bb4ou1ltsnis74l6tagrtnhs.apps.googleusercontent.com",
-  RELAY_BASE_URL: "https://ai-office-relay.onrender.com",
+  RELAY_BASE_URL: "https://ai-office-relay-yhrs.onrender.com",
   POLL_INTERVAL_MS: 26000
 };
