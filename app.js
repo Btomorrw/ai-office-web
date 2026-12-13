@@ -377,21 +377,16 @@
       return;
     }
     var target = els.target.value;
-    var turns = state.turns;
     els.send.disabled = true;
     setStatus("전달 중…", false);
     api("/api/muse-chat/send", {
       method: "POST",
-      body: { message: message, target: target, meeting_turns: turns }
+      body: { message: message, target: target, meeting_turns: 1 }
     })
       .then(function (data) {
         els.instruction.value = "";
         var first = person(data.message.source);
-        if (turns >= 2) {
-          setStatus("🤝 회의 1/" + turns + " · " + first.name + "에게 전달됨", false);
-        } else {
-          setStatus(first.name + "에게 전달됨", false);
-        }
+        setStatus("⚡ " + first.name + "에게 1:1 지시가 전달되었습니다.", false);
         switchTab("room");
         loadFeed();
       })
@@ -403,20 +398,39 @@
       });
   }
 
-  // ------------------------------------------------------------------- init
-  function bindTurns() {
-    var pills = els.turnPills.querySelectorAll(".pill");
-    for (var i = 0; i < pills.length; i += 1) {
-      pills[i].addEventListener("click", function (event) {
-        var button = event.currentTarget;
-        var all = els.turnPills.querySelectorAll(".pill");
-        for (var j = 0; j < all.length; j += 1) all[j].classList.remove("active");
-        button.classList.add("active");
-        state.turns = Number(button.getAttribute("data-turns")) || 1;
-      });
-    }
+  function setMeetingStatus(message, isError) {
+    if (!els.meetingStatus) return;
+    els.meetingStatus.textContent = message;
+    els.meetingStatus.hidden = false;
+    els.meetingStatus.classList.toggle("error", Boolean(isError));
   }
 
+  function sendMeeting() {
+    var topic = els.meetingTopic ? els.meetingTopic.value.trim() : "";
+    if (!topic) {
+      setMeetingStatus("회의 안건을 입력하세요.", true);
+      return;
+    }
+    if (els.sendMeeting) els.sendMeeting.disabled = true;
+    setMeetingStatus("4인 회의 소집 중…", false);
+    api("/api/muse-chat/send", {
+      method: "POST",
+      body: { message: topic, target: "auto", meeting_turns: 4 }
+    })
+      .then(function () {
+        if (els.meetingTopic) els.meetingTopic.value = "";
+        setMeetingStatus("📢 4인 회의가 소집되었습니다. (뮤즈 ➔ 인스팅트 ➔ 피클 ➔ 제미나이)", false);
+        loadFeed();
+      })
+      .catch(function (err) {
+        setMeetingStatus(err.message || "회의 소집에 실패했습니다.", true);
+      })
+      .then(function () {
+        if (els.sendMeeting) els.sendMeeting.disabled = false;
+      });
+  }
+
+  // ------------------------------------------------------------------- init
   function init() {
     els.gate = $("login-gate");
     els.app = $("app");
@@ -428,9 +442,11 @@
     els.tabRoom = $("tab-room");
     els.instruction = $("instruction");
     els.target = $("target");
-    els.turnPills = $("turn-pills");
     els.send = $("send");
     els.composeStatus = $("compose-status");
+    els.meetingTopic = $("meeting-topic");
+    els.sendMeeting = $("send-meeting");
+    els.meetingStatus = $("meeting-status");
     els.messages = $("messages");
     els.roomEmpty = $("room-empty");
     els.pollNote = $("poll-note");
@@ -442,6 +458,7 @@
       if (tab) switchTab(tab.getAttribute("data-tab"));
     });
     els.send.addEventListener("click", sendInstruction);
+    if (els.sendMeeting) els.sendMeeting.addEventListener("click", sendMeeting);
     els.refresh.addEventListener("click", loadFeed);
     els.logout.addEventListener("click", function () {
       showLogin("로그아웃했습니다.");
@@ -449,8 +466,21 @@
     els.instruction.addEventListener("keydown", function (event) {
       if ((event.metaKey || event.ctrlKey) && event.key === "Enter") sendInstruction();
     });
+    if (els.meetingTopic) {
+      els.meetingTopic.addEventListener("keydown", function (event) {
+        if ((event.metaKey || event.ctrlKey) && event.key === "Enter") sendMeeting();
+      });
+    }
 
-    bindTurns();
+    document.querySelectorAll(".chip[data-meeting]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (els.meetingTopic) {
+          els.meetingTopic.value = btn.getAttribute("data-meeting") || "";
+          els.meetingTopic.focus();
+        }
+      });
+    });
+
     initGoogle();
 
     var session = getSession();
