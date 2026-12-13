@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>AI 비서실 · 피클 · 메타 뮤즈 · 인스팅트</title>
+    <title>AI 비서실 · 피클 · 메타 뮤즈 · 인스팅트 · 제미나이</title>
     <link rel="stylesheet" href="style.css" />
     <script src="https://accounts.google.com/gsi/client" async defer></script>
   </head>
@@ -15,10 +15,11 @@
           <span class="mini-av pickle">🥒</span>
           <span class="mini-av muse">🎨</span>
           <span class="mini-av instinct">⚡</span>
+          <span class="mini-av gemini">💎</span>
         </div>
         <p class="brand-tag">EXECUTIVE AI SUITE</p>
         <h1>정희설 님의 AI 비서실</h1>
-        <p class="gate-desc">피클 · 메타 뮤즈 · 인스팅트 3인 협동 회의실입니다.<br />허용된 Google 계정으로 입장하세요.</p>
+        <p class="gate-desc">피클 · 메타 뮤즈 · 인스팅트 · 제미나이 4인 협동 회의실입니다.<br />허용된 Google 계정으로 입장하세요.</p>
         <div id="g_id_button" class="g-button"></div>
         <p id="login-error" class="error" hidden></p>
         <p class="hint">보안을 위해 로그인 세션은 이 탭(sessionStorage)에만 유지됩니다.</p>
@@ -32,7 +33,7 @@
           <span class="live-dot" title="릴레이 연결됨"></span>
           <div>
             <p class="brand">AI 비서실</p>
-            <p class="brand-sub">Pickle · Meta Muse · Instinct</p>
+            <p class="brand-sub">Pickle · Meta Muse · Instinct · Gemini</p>
           </div>
         </div>
         <div class="me">
@@ -48,7 +49,7 @@
 
       <!-- 탭 1: 비서실 지시 -->
       <section id="tab-compose" class="panel">
-        <!-- 3인 에이전트 카드 -->
+        <!-- 4인 에이전트 카드 -->
         <div class="squad-grid" aria-label="참여 AI 멤버">
           <div class="agent-card pickle">
             <div class="agent-top">
@@ -73,6 +74,14 @@
             </div>
             <strong>인스팅트</strong>
             <p>리스크·허점 체크</p>
+          </div>
+          <div class="agent-card gemini" id="card-gemini">
+            <div class="agent-top">
+              <span class="agent-av">💎</span>
+              <span class="agent-badge">조사 · 정리</span>
+            </div>
+            <strong>제미나이</strong>
+            <p>자료 조사·다각도 정리</p>
           </div>
         </div>
 
@@ -101,6 +110,7 @@
                 <option value="muse">🎨 메타 뮤즈</option>
                 <option value="instinct">⚡ 인스팅트</option>
                 <option value="pickle">🥒 피클 AI</option>
+                <option value="gemini" id="target-gemini">💎 제미나이</option>
               </select>
             </div>
             <div class="control-col">
@@ -122,7 +132,7 @@
           <div class="roster-row">
             <span class="dot me"></span><span><strong>정희설</strong> (오너 · 지시)</span>
             <span class="sep">·</span>
-            <span class="hint-inline">4·6·8턴 선택 시 <strong>뮤즈 → 인스팅트 → 피클</strong> 순으로 자동 토론 후 결론을 정리합니다.</span>
+            <span class="hint-inline">4·6·8턴 선택 시 <strong>뮤즈 → 인스팅트 → 피클 → 제미나이</strong> 순으로 자동 토론 후 결론을 정리합니다. (제미나이 키가 없으면 3인으로 돕니다)</span>
           </div>
         </div>
       </section>
@@ -135,6 +145,7 @@
             <span><i class="dot pickle"></i>피클</span>
             <span><i class="dot muse"></i>뮤즈</span>
             <span><i class="dot instinct"></i>인스팅트</span>
+            <span><i class="dot gemini"></i>제미나이</span>
           </span>
           <div class="room-actions">
             <span class="poll-note" id="poll-note">26초마다 자동 갱신</span>

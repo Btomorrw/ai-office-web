@@ -1,4 +1,4 @@
-/* AI 비서실 대시보드 — Google 로그인 게이트 + 지시 입력 + 3인 채팅방 + 26초 폴링 */
+/* AI 비서실 대시보드 — Google 로그인 게이트 + 지시 입력 + 4인 채팅방 + 26초 폴링 */
 (function () {
   "use strict";
 
@@ -10,9 +10,10 @@
     web: { name: "정희설", emoji: "🙋", side: "right", cls: "me" },
     pickle: { name: "피클 AI", emoji: "🥒", side: "left", cls: "pickle" },
     muse: { name: "메타 뮤즈", emoji: "🎨", side: "left", cls: "muse" },
-    instinct: { name: "인스팅트", emoji: "⚡", side: "left", cls: "instinct" }
+    instinct: { name: "인스팅트", emoji: "⚡", side: "left", cls: "instinct" },
+    gemini: { name: "제미나이", emoji: "💎", side: "left", cls: "gemini" }
   };
-  var ORDER = ["muse", "instinct", "pickle"];
+  var ORDER = ["muse", "instinct", "pickle", "gemini"];
 
   var els = {};
   var state = { messages: [], turns: 1, polling: null, lastPoll: 0 };
@@ -93,6 +94,7 @@
     hideError();
     startPolling();
     loadFeed();
+    checkGemini();
   }
 
   function showError(message) {
@@ -102,6 +104,34 @@
 
   function hideError() {
     els.loginError.hidden = true;
+  }
+
+  // ------------------------------------------------------- gemini 준비 상태
+  // 릴레이 루트(/)는 공개 메타 정보라 세션 없이 읽어 제미나이 키 유무만 확인한다.
+  // 키가 없으면 서버가 target=gemini 를 409로 거절하므로, 그 전에 선택지를 잠근다.
+  function checkGemini() {
+    if (!configReady()) return;
+    fetch(baseUrl() + "/")
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (meta) {
+        if (!meta || meta.gemini_enabled !== false) return;
+        var option = $("target-gemini");
+        var card = $("card-gemini");
+        if (option) {
+          option.disabled = true;
+          option.textContent = "💎 제미나이 (키 미설정)";
+          if (els.target.value === "gemini") els.target.value = "auto";
+        }
+        if (card) {
+          card.classList.add("off");
+          card.setAttribute("title", "서버에 GEMINI_API_KEY 가 없어 3인으로 동작 중입니다.");
+        }
+      })
+      .catch(function () {
+        /* 메타 조회 실패는 무시 — 서버가 409로 알려 준다 */
+      });
   }
 
   // ------------------------------------------------------------------- api

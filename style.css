@@ -25,6 +25,10 @@
   --instinct-border: #fed7aa;
   --instinct-ink: #7c2d12;
 
+  --gemini: #dbeafe;
+  --gemini-border: #bfdbfe;
+  --gemini-ink: #1e3a8a;
+
   --radius: 18px;
   --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
@@ -111,6 +115,7 @@ button {
 .mini-av.pickle { background: var(--pickle); }
 .mini-av.muse { background: var(--muse); }
 .mini-av.instinct { background: var(--instinct); }
+.mini-av.gemini { background: var(--gemini); }
 
 .brand-tag {
   font-size: 11px;
@@ -278,10 +283,10 @@ main {
   margin: 0 auto;
 }
 
-/* ------------------------------------------------------------ 3인 에이전트 카드 */
+/* ------------------------------------------------------- 4인 에이전트 카드 */
 .squad-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 12px;
 }
@@ -298,6 +303,11 @@ main {
 .agent-card.pickle { border-top-color: #10b981; }
 .agent-card.muse { border-top-color: #8b5cf6; }
 .agent-card.instinct { border-top-color: #f97316; }
+.agent-card.gemini { border-top-color: #3b87f6; }
+
+.agent-card.off {
+  opacity: 0.55;
+}
 
 .agent-top {
   display: flex;
@@ -320,6 +330,7 @@ main {
 .agent-card.pickle .agent-av { background: var(--pickle); }
 .agent-card.muse .agent-av { background: var(--muse); }
 .agent-card.instinct .agent-av { background: var(--instinct); }
+.agent-card.gemini .agent-av { background: var(--gemini); }
 
 .agent-badge {
   font-size: 10.5px;
@@ -526,6 +537,7 @@ select {
 .dot.pickle { background: #10b981; }
 .dot.muse { background: #8b5cf6; }
 .dot.instinct { background: #f97316; }
+.dot.gemini { background: #3b87f6; }
 
 .room-head {
   display: flex;
@@ -595,6 +607,7 @@ select {
 .msg.pickle .avatar { background: var(--pickle); border-color: var(--pickle-border); }
 .msg.muse .avatar { background: var(--muse); border-color: var(--muse-border); }
 .msg.instinct .avatar { background: var(--instinct); border-color: var(--instinct-border); }
+.msg.gemini .avatar { background: var(--gemini); border-color: var(--gemini-border); }
 
 .bubble-wrap {
   max-width: min(82%, 560px);
@@ -636,6 +649,7 @@ select {
 .msg.pickle .bubble.reply { background: var(--pickle); border-color: var(--pickle-border); color: var(--pickle-ink); }
 .msg.muse .bubble.reply { background: var(--muse); border-color: var(--muse-border); color: var(--muse-ink); }
 .msg.instinct .bubble.reply { background: var(--instinct); border-color: var(--instinct-border); color: var(--instinct-ink); }
+.msg.gemini .bubble.reply { background: var(--gemini); border-color: var(--gemini-border); color: var(--gemini-ink); }
 
 .meeting-tag {
   display: inline-block;
@@ -717,10 +731,18 @@ select {
   color: #475569;
 }
 
-@media (max-width: 600px) {
+/* --------------------------------------------------------------- 반응형
+   4인 카드는 데스크톱에서 4열, 좁은 화면(700px 이하)에서는 2x2로 접는다.
+   390px(갤럭시 S25 Edge 등)에서 카드 2개씩 두 줄로 깔끔하게 보이도록
+   패딩·아바타·글자 크기를 한 단계 더 줄인다. */
+@media (max-width: 700px) {
   .squad-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
+}
+
+@media (max-width: 600px) {
   .agent-card {
     padding: 10px;
   }
@@ -729,5 +751,48 @@ select {
   }
   .controls-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 430px) {
+  .panel {
+    padding: 8px 11px;
+  }
+  .squad-grid {
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .agent-card {
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+  .agent-top {
+    margin-bottom: 6px;
+  }
+  .agent-av {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+    border-radius: 9px;
+  }
+  .agent-card strong {
+    font-size: 12.5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .agent-card p {
+    font-size: 10.5px;
+    line-height: 1.35;
+    margin-top: 1px;
+  }
+  .gate-avatars {
+    gap: 7px;
+  }
+  .mini-av {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 12px;
   }
 }
