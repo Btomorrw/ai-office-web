@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AI 비서실 · 피클 · 메타 뮤즈 · 인스팅트</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <!-- 로그인 게이트 -->
+    <section id="login-gate" class="gate">
+      <div class="gate-card">
+        <p class="brand">🤖 AI 비서실</p>
+        <h1>3인 비서실 로그인</h1>
+        <p class="gate-desc">허용된 Google 계정만 들어올 수 있습니다.</p>
+        <div id="g_id_button" class="g-button"></div>
+        <p id="login-error" class="error" hidden></p>
+        <p class="hint">로그인 정보는 이 탭(sessionStorage)에만 보관하고, 탭을 닫으면 사라집니다.</p>
+      </div>
+    </section>
+
+    <!-- 본문 -->
+    <main id="app" hidden>
+      <header class="topbar">
+        <p class="brand">🤖 AI 비서실</p>
+        <div class="me">
+          <span id="user-email"></span>
+          <button id="logout" type="button" class="ghost">로그아웃</button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" type="button" data-tab="compose" role="tab">비서실 지시</button>
+        <button class="tab" type="button" data-tab="room" role="tab">에이전트 채팅방</button>
+      </nav>
+
+      <!-- 탭 1: 비서실 지시 -->
+      <section id="tab-compose" class="panel">
+        <div class="card">
+          <label class="field-label" for="instruction">지시 내용</label>
+          <textarea
+            id="instruction"
+            rows="4"
+            maxlength="4000"
+            placeholder="예: 다음 주 감리 제안서 목차 잡고, 리스크 검토까지 붙여 줘."
+          ></textarea>
+
+          <label class="field-label" for="target">먼저 답할 AI</label>
+          <select id="target">
+            <option value="auto" selected>자동 (메타 뮤즈부터)</option>
+            <option value="muse">메타 뮤즈</option>
+            <option value="instinct">인스팅트</option>
+            <option value="pickle">피클 AI</option>
+          </select>
+
+          <span class="field-label">자동 회의 턴</span>
+          <div class="pills" id="turn-pills" role="group" aria-label="자동 회의 턴 수">
+            <button class="pill active" type="button" data-turns="1">단독</button>
+            <button class="pill" type="button" data-turns="4">4턴</button>
+            <button class="pill" type="button" data-turns="6">6턴</button>
+            <button class="pill" type="button" data-turns="8">8턴</button>
+          </div>
+
+          <button id="send" type="button" class="primary">지시 보내기</button>
+          <p id="compose-status" class="status" hidden></p>
+        </div>
+
+        <div class="card roster">
+          <h2>참여자</h2>
+          <ul class="legend">
+            <li><span class="dot me"></span>정희설 (지시)</li>
+            <li><span class="dot pickle"></span>피클 AI — 실행·정리</li>
+            <li><span class="dot muse"></span>메타 뮤즈 — 기획·아이디어</li>
+            <li><span class="dot instinct"></span>인스팅트 — 반론·리스크</li>
+          </ul>
+          <p class="hint">단독은 1개 AI만 답합니다. 4·6·8턴은 유즈 → 인스팅트 → 피클 → 유즈 … 순서로 자동 회의합니다.</p>
+        </div>
+      </section>
+
+      <!-- 탭 2: 에이전트 채팅방 -->
+      <section id="tab-room" class="panel" hidden>
+        <div class="room-head">
+          <span class="legend-inline">
+            <span class="dot me"></span>정희설
+            <span class="dot pickle"></span>피클
+            <span class="dot muse"></span>뮤즈
+            <span class="dot instinct"></span>인스팅트
+          </span>
+          <span class="poll-note" id="poll-note">26초마다 자동 새로고침</span>
+          <button id="refresh" type="button" class="ghost">새로고침</button>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+        <p id="room-empty" class="empty">아직 대화가 없습니다. 첫 지시를 보내 보세요.</p>
+      </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
